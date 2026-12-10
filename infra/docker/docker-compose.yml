@@ -1,0 +1,28 @@
+# Local development infrastructure only. Not a production (Swarm) stack.
+# Usage (from the repository root):
+#   cp infra/docker/.env.example infra/docker/.env
+#   pnpm db:up     # docker compose -f infra/docker/docker-compose.yml up -d --wait
+#   pnpm db:down   # stops containers, keeps the named volume
+name: schoolapp
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-schoolapp}
+      POSTGRES_USER: ${POSTGRES_USER:-schoolapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/docker/.env}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres-data:
