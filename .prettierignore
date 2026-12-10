@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+**/dist/
+**/coverage/
+**/.quasar/
+apps/api/src/generated/
+apps/web/public/
+**/*.md
