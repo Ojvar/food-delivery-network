@@ -1,0 +1,32 @@
+{
+  "name": "web",
+  "version": "0.0.1",
+  "private": true,
+  "description": "SchoolApp web client",
+  "type": "module",
+  "productName": "SchoolApp",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "lint": "oxlint",
+    "typecheck": "vue-tsc --noEmit",
+    "postinstall": "quasar prepare --silent"
+  },
+  "dependencies": {
+    "@quasar/extras": "2.1.0",
+    "quasar": "2.36.0",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "3.10.4",
+    "@schoolapp/shared": "workspace:*",
+    "@types/node": "24.19.4",
+    "autoprefixer": "10.7.1",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "postcss": "8.5.34",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.1"
+  }
+}
